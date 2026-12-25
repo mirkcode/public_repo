@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il tuo regalo</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f3d2e;--testo:#fff8e7;--oro:#f2c14e}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:2rem;background:var(--bg);color:var(--testo);text-align:center;font-family:"Mountains of Christmas",Georgia,serif;overflow:hidden}
+h1{font-size:clamp(2rem,8vw,3.5rem);line-height:1.25;max-width:16em}
+.albero{font-size:7rem;line-height:1}
+.addobbi{font-size:2.5rem;color:var(--oro);letter-spacing:.4em}
+.neve{position:fixed;top:-2em;pointer-events:none;animation:cade linear infinite}
+@keyframes cade{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.neve{display:none}}
+</style>
+</head>
+<body>
+<div class="albero" aria-hidden="true">🎄</div>
+<h1>Questa pagina è inutile, hai già ricevuto il tuo regalo.</h1>
+<div class="addobbi" aria-hidden="true">🎅🎁⛄</div>
+<script>
+for (let i = 0; i < 30; i++) {
+  const f = document.createElement('span');
+  f.className = 'neve';
+  f.textContent = '❄';
+  f.setAttribute('aria-hidden', 'true');
+  f.style.left = Math.random() * 100 + 'vw';
+  f.style.fontSize = 0.7 + Math.random() + 'rem';
+  f.style.animationDuration = 6 + Math.random() * 8 + 's';
+  f.style.animationDelay = -Math.random() * 14 + 's';
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
